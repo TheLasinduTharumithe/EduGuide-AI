@@ -1,0 +1,8 @@
+⨯ Another next dev server is already running.
+
+- Local:        http://localhost:3000
+- PID:          21496
+- Dir:          D:\EduGuide AI
+- Log:          .next\dev\logs\next-development.log
+
+Run taskkill /PID 21496 /F to stop it.

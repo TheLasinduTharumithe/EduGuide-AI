@@ -1,0 +1,10 @@
+
+> eduguide-ai@1.0.0 dev
+> next dev -p 3011
+
+▲ Next.js 16.2.4 (Turbopack)
+- Local:         http://localhost:3011
+- Network:       http://172.20.10.6:3011
+- Environments: .env.local
+✓ Ready in 579ms
+[?25h
