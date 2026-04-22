@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Manrope, Plus_Jakarta_Sans } from "next/font/google";
 import "@/app/globals.css";
 import { Navbar } from "@/components/Navbar";
@@ -16,27 +17,52 @@ const display = Manrope({
   variable: "--font-display"
 });
 
-export const metadata: Metadata = {
-  title: "EduGuide AI",
-  description: "Web-based education counseling chatbot powered by Gemini AI.",
-  openGraph: {
-    title: "EduGuide AI",
-    description: "Web-based education counseling chatbot powered by Gemini AI.",
-    type: "website",
-    images: [
-      {
-        url: "/whatsapp-preview.png",
-        alt: "EduGuide AI link preview"
-      }
-    ]
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "EduGuide AI",
-    description: "Web-based education counseling chatbot powered by Gemini AI.",
-    images: ["/whatsapp-preview.png"]
+const APP_TITLE = "EduGuide AI";
+const APP_DESCRIPTION = "Web-based education counseling chatbot powered by Gemini AI.";
+const WHATSAPP_PREVIEW_PATH = "/whatsapp-preview.png";
+
+function getOriginFromHeaders(headerList: Headers) {
+  const forwardedProto = headerList.get("x-forwarded-proto")?.split(",")[0]?.trim();
+  const forwardedHost = headerList.get("x-forwarded-host")?.split(",")[0]?.trim();
+  const host = headerList.get("host")?.split(",")[0]?.trim();
+  const protocol = forwardedProto || "https";
+  const hostname = forwardedHost || host;
+
+  if (!hostname) {
+    return "https://edu-guide-ai-gamma.vercel.app";
   }
-};
+
+  return `${protocol}://${hostname}`;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const headerList = await headers();
+  const origin = getOriginFromHeaders(headerList);
+
+  return {
+    metadataBase: new URL(origin),
+    title: APP_TITLE,
+    description: APP_DESCRIPTION,
+    openGraph: {
+      title: APP_TITLE,
+      description: APP_DESCRIPTION,
+      type: "website",
+      url: origin,
+      images: [
+        {
+          url: WHATSAPP_PREVIEW_PATH,
+          alt: "EduGuide AI WhatsApp preview"
+        }
+      ]
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: APP_TITLE,
+      description: APP_DESCRIPTION,
+      images: [WHATSAPP_PREVIEW_PATH]
+    }
+  };
+}
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
